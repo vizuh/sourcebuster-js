@@ -1,3 +1,8 @@
+## Unreleased
+
+Features:
+- Add Google `gbraid` and `wbraid` click ID handling
+
 ## 1.1.2
 
 Features:

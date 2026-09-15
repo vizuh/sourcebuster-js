@@ -31,6 +31,14 @@ module.exports = function(prefs) {
       __sbjs_format,
       __sbjs_tactic;
 
+  function isGoogleClick() {
+    return (
+      typeof get_param.gclid  !== 'undefined' ||
+      typeof get_param.gbraid !== 'undefined' ||
+      typeof get_param.wbraid !== 'undefined'
+    );
+  }
+
   function mainData() {
     var sbjs_data;
     if (
@@ -43,7 +51,7 @@ module.exports = function(prefs) {
         typeof get_param.utm_source_platform  !== 'undefined' ||
         typeof get_param.utm_creative_format  !== 'undefined' ||
         typeof get_param.utm_marketing_tactic !== 'undefined' ||
-        typeof get_param.gclid                !== 'undefined' ||
+        isGoogleClick()                       ||
         typeof get_param.yclid                !== 'undefined' ||
         typeof get_param[p.campaign_param]    !== 'undefined' ||
         typeof get_param[p.term_param]        !== 'undefined' ||
@@ -77,7 +85,7 @@ module.exports = function(prefs) {
 
         if (typeof get_param.utm_source !== 'undefined') {
           __sbjs_source = get_param.utm_source;
-        } else if (typeof get_param.gclid !== 'undefined') {
+        } else if (isGoogleClick()) {
           __sbjs_source = 'google';
         } else if (typeof get_param.yclid !== 'undefined') {
           __sbjs_source = 'yandex';
@@ -87,7 +95,7 @@ module.exports = function(prefs) {
 
         if (typeof get_param.utm_medium !== 'undefined') {
           __sbjs_medium = get_param.utm_medium;
-        } else if (typeof get_param.gclid !== 'undefined') {
+        } else if (isGoogleClick()) {
           __sbjs_medium = 'cpc';
         } else if (typeof get_param.yclid !== 'undefined') {
           __sbjs_medium = 'cpc';
@@ -99,7 +107,7 @@ module.exports = function(prefs) {
           __sbjs_campaign = get_param.utm_campaign;
         } else if (typeof get_param[p.campaign_param] !== 'undefined') {
           __sbjs_campaign = get_param[p.campaign_param];
-        } else if (typeof get_param.gclid !== 'undefined') {
+        } else if (isGoogleClick()) {
           __sbjs_campaign = 'google_cpc';
         } else if (typeof get_param.yclid !== 'undefined') {
           __sbjs_campaign = 'yandex_cpc';
